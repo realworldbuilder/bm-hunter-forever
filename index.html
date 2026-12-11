@@ -50,13 +50,13 @@ h2 .n{font:700 13px/1 system-ui;color:#120d08;background:var(--gold);border-radi
   background:linear-gradient(160deg,#5b3a7a,#241338)}
 
 /* action bars */
-.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-@media(min-width:720px){.bar{grid-template-columns:repeat(12,1fr)}}
+.bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(min-width:720px){.bar{grid-template-columns:repeat(12,minmax(0,1fr))}}
 .slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .slot .ic,.slot .ph{width:100%;height:auto;aspect-ratio:1/1;max-width:64px}
 .slot .k{position:absolute;top:2px;left:50%;transform:translateX(-50%);min-width:22px;padding:0 4px;
   font:800 11px/18px system-ui;color:#fff;background:#000c;border:1px solid var(--gold2);border-radius:5px}
-.slot .nm{font-size:11px;line-height:1.15;color:var(--muted)}
+.slot .nm{font-size:10.5px;line-height:1.15;color:var(--muted);overflow-wrap:anywhere;hyphens:auto}
 .bar-title{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
 .bar-title b{color:var(--text)}
 .bar-title span{font-size:13px;color:var(--muted)}
@@ -105,7 +105,7 @@ h2 .n{font:700 13px/1 system-ui;color:#120d08;background:var(--gold);border-radi
 .asp small{color:var(--muted);display:block}
 
 /* deck */
-.deck{display:grid;grid-template-columns:repeat(5,1fr) .9fr;gap:6px;max-width:520px}
+.deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.9fr);gap:6px;max-width:520px}
 .dk{aspect-ratio:1/1;border-radius:9px;background:#000;border:2px solid #2b2b2b;display:flex;flex-direction:column;align-items:center;justify-content:center;
   font:700 10px/1.1 system-ui;text-align:center;color:#ddd;overflow:hidden;position:relative}
 .dk img{width:70%;height:70%;object-fit:cover;border-radius:5px}
