@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beast Mastery Hunter · WoW Forever field guide</title>
+<meta name="description" content="A visual Beast Mastery hunter guide for WoW Forever: keybinds, rotation, talents, pet control and escapes.">
+<meta name="theme-color" content="#120d08">
+<style>
+:root{
+  --bg:#120d08; --panel:#1c140c; --panel2:#251a10; --line:#3a2a18;
+  --gold:#f0c24a; --gold2:#b8862b; --text:#efe6d6; --muted:#b3a38a;
+  --green:#7bd36b; --red:#e0573f; --blue:#5aa7e8; --purple:#b48cf0;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a2410 0%,var(--bg) 60%) fixed;color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:48px 16px 24px}
+.crest{width:88px;height:88px;border-radius:50%;border:3px solid var(--gold2);box-shadow:0 0 40px #f0c24a44;object-fit:cover;background:#000}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,7vw,52px);line-height:1.05;margin:14px 0 6px;
+  background:linear-gradient(180deg,#fff2c4,#f0c24a 55%,#a06a1c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+.sub{color:var(--muted);max-width:620px;margin:0 auto}
+nav.toc{position:sticky;top:0;z-index:5;background:#120d08e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--text);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+nav.toc a:active{background:var(--panel2)}
+section{margin-top:40px}
+h2{font-family:Georgia,serif;color:var(--gold);font-size:26px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .n{font:700 13px/1 system-ui;color:#120d08;background:var(--gold);border-radius:6px;padding:4px 7px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{display:grid;gap:12px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+
+/* five rules */
+.rules{counter-reset:r;display:grid;gap:10px}
+.rule{display:flex;gap:12px;align-items:center}
+.rule img,.rule .ph{flex:none}
+.rule b{color:var(--gold)}
+
+/* icons */
+.ic{width:48px;height:48px;border-radius:8px;border:2px solid #000;box-shadow:0 0 0 1px var(--gold2);background:#000;display:block;object-fit:cover}
+.ph{width:48px;height:48px;border-radius:8px;border:2px solid #000;box-shadow:0 0 0 1px var(--gold2);
+  display:flex;align-items:center;justify-content:center;font:800 11px/1.05 system-ui;text-align:center;color:#fff;padding:2px;
+  background:linear-gradient(160deg,#5b3a7a,#241338)}
+
+/* action bars */
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(min-width:720px){.bar{grid-template-columns:repeat(12,1fr)}}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.slot .ic,.slot .ph{width:100%;height:auto;aspect-ratio:1/1;max-width:64px}
+.slot .k{position:absolute;top:2px;left:50%;transform:translateX(-50%);min-width:22px;padding:0 4px;
+  font:800 11px/18px system-ui;color:#fff;background:#000c;border:1px solid var(--gold2);border-radius:5px}
+.slot .nm{font-size:11px;line-height:1.15;color:var(--muted)}
+.bar-title{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
+.bar-title b{color:var(--text)}
+.bar-title span{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font:700 11px/1 system-ui;padding:4px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+.t-core{background:#f0c24a;color:#120d08}.t-cd{background:var(--red);color:#fff}.t-def{background:var(--blue);color:#fff}
+.slot.core .ic,.slot.core .ph{box-shadow:0 0 0 2px var(--gold),0 0 14px #f0c24a66}
+.slot.cd .ic,.slot.cd .ph{box-shadow:0 0 0 2px var(--red),0 0 14px #e0573f55}
+.slot.def .ic,.slot.def .ph{box-shadow:0 0 0 2px var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* rotation */
+.flow{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);position:relative}
+.step .num{position:absolute;left:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#120d08;font:800 13px/24px system-ui;text-align:center}
+.step b{color:var(--text)}
+.step small{display:block;color:var(--muted)}
+.key{display:inline-block;font:800 12px/1 system-ui;padding:4px 6px;border-radius:5px;background:#000;border:1px solid var(--gold2);color:var(--gold);margin-left:4px}
+.burst{background:linear-gradient(90deg,#3a1410,#1c140c);border-color:#6a2a1f}
+
+/* hawk meter */
+.hawks{display:flex;gap:10px;align-items:center;margin-top:8px}
+.hawk{flex:1;height:10px;border-radius:6px;background:#000;overflow:hidden;border:1px solid var(--line)}
+.hawk i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),#e8d4ff);animation:drain 18s linear infinite}
+.hawk:nth-child(2) i{animation-delay:-9s}
+@keyframes drain{from{width:100%}to{width:0}}
+
+/* talents */
+.tiers{display:grid;gap:12px}
+.tier{border-left:4px solid var(--green);padding:10px 14px;background:var(--panel);border-radius:0 12px 12px 0}
+.tier.mm{border-color:var(--blue)}
+.tier h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 9px;border-radius:999px;background:#000;border:1px solid var(--line)}
+.split{display:flex;height:18px;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin:8px 0 4px}
+.split .bm{background:var(--green);flex:31}.split .mm{background:var(--blue);flex:20}
+.split-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+/* escapes */
+.esc{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.esc b{color:var(--gold)}
+
+/* aspects */
+.asp{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.asp:last-child{border:0}
+.asp small{color:var(--muted);display:block}
+
+/* deck */
+.deck{display:grid;grid-template-columns:repeat(5,1fr) .9fr;gap:6px;max-width:520px}
+.dk{aspect-ratio:1/1;border-radius:9px;background:#000;border:2px solid #2b2b2b;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font:700 10px/1.1 system-ui;text-align:center;color:#ddd;overflow:hidden;position:relative}
+.dk img{width:70%;height:70%;object-fit:cover;border-radius:5px}
+.dk .dkk{position:absolute;top:2px;left:4px;font:800 10px system-ui;color:#fff;text-shadow:0 0 3px #000}
+.dk.knob{border-radius:50%;background:radial-gradient(circle,#2a2016,#0c0906);color:var(--gold);border-color:var(--gold2)}
+.dk.nav{background:#15110b;color:var(--gold)}
+.decks{display:grid;gap:16px}
+@media(min-width:860px){.decks{grid-template-columns:1fr 1fr}}
+.deck-t{font-weight:700;margin:0 0 8px}
+
+pre{background:#0b0805;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,monospace;color:#e9dcc2;margin:8px 0 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.tips{display:grid;gap:10px;counter-reset:t}
+.tip{padding:12px 14px 12px 46px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tip::before{counter-increment:t;content:counter(t);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:6px;background:var(--gold);color:#120d08;font:800 13px/24px system-ui;text-align:center}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center}
+footer a{margin:0 4px}
+.note{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="crest" src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_bestialdiscipline.jpg" alt="" onerror="this.style.visibility='hidden'">
+  <h1>Beast Mastery Hunter</h1>
+  <p class="sub">WoW Forever field guide. Your pet tanks, two hawks add damage, and you shoot from range. Built for an M18 stream deck plus the keys on this page.</p>
+</header>
+
+<nav class="toc">
+  <a href="#rules">5 rules</a><a href="#bars">Your keys</a><a href="#rotation">Rotation</a><a href="#packs">Packs</a>
+  <a href="#escapes">Escapes</a><a href="#aspects">Aspects</a><a href="#talents">Talents</a><a href="#deck">Stream deck</a><a href="#macros">Macros</a><a href="#tips">Pro tips</a>
+</nav>
+
+<div class="wrap">
+
+<section id="rules">
+  <h2><span class="n">01</span>The 5 rules</h2>
+  <p class="lead">If you remember nothing else.</p>
+  <div class="card rules">
+    <div class="rule"><span data-icon="spell_nature_ravenform" data-name="Hawk"></span><div><b>Fight in Aspect of the Hawk.</b> Switch to Cheetah only to travel.</div></div>
+    <div class="rule"><span data-icon="ability_hunter_beastcall" data-name="Pet"></span><div><b>Pet goes first.</b> Let it land a few hits before you shoot.</div></div>
+    <div class="rule"><span data-icon="" data-name="Summon Hawk"></span><div><b>Keep 2 hawks up.</b> Summon Hawk shares a cooldown with Arcane Shot.</div></div>
+    <div class="rule"><span data-icon="inv_spear_07" data-name="Aimed"></span><div><b>Aimed Shot on cooldown.</b> Baseline in Forever; shares a cooldown with Multi-Shot.</div></div>
+    <div class="rule"><span data-icon="ability_rogue_feigndeath" data-name="Feign"></span><div><b>Bad pull? Pet passive, then Feign Death.</b> Save Bestial Wrath + Rapid Fire for hard fights.</div></div>
+  </div>
+</section>
+
+<section id="bars">
+  <h2><span class="n">02</span>Your keys</h2>
+  <p class="lead">Drag each spell from the spellbook (P) onto these slots. The deck presses the same keys, so set these first.</p>
+  <div class="card">
+    <div class="bar-title"><b>Main bar</b><span>keys 1 → =</span></div>
+    <div class="bar" id="bar-main"></div>
+    <div class="bar-title"><b>Bar 2 · melee &amp; aspects</b><span>Shift + key</span></div>
+    <div class="bar" id="bar-shift"></div>
+    <div class="bar-title"><b>Bar 3 · traps &amp; situational</b><span>Alt + key</span></div>
+    <div class="bar" id="bar-alt"></div>
+    <div class="legend"><span><i style="background:var(--gold)"></i>every pull</span><span><i style="background:var(--red)"></i>big cooldown</span><span><i style="background:var(--blue)"></i>defensive / escape</span></div>
+    <p class="note">Alt+7 to Alt+= need binding once: Options → Keybindings → Action Bars → Bottom Right buttons 7–12. Right side bar (click only): Distracting Shot, Beast Lore, Scare Beast, Eyes of the Beast, Eagle Eye, Beast Training, tracking, Auto Shot, Pet Utilities.</p>
+  </div>
+</section>
+
+<section id="rotation">
+  <h2><span class="n">03</span>Rotation · one mob</h2>
+  <p class="lead">Left to right: 1, 2, 3, 3, 4, then fill with 5.</p>
+  <div class="flow" id="flow"></div>
+  <div class="card" style="margin-top:12px">
+    <b>Hawk uptime</b> <span class="note">· 18s each, max 2. Recast each as late as possible.</span>
+    <div class="hawks"><div class="hawk"><i></i></div><div class="hawk"><i></i></div></div>
+  </div>
+</section>
+
+<section id="packs">
+  <h2><span class="n">04</span>Packs &amp; dungeons</h2>
+  <div class="grid g2">
+    <div class="card"><b style="color:var(--gold)">2+ mobs</b>
+      <div class="flow" id="flow-aoe" style="margin-top:10px"></div></div>
+    <div class="card"><b style="color:var(--gold)">Dungeon checklist</b>
+      <ul style="margin:8px 0 0;padding-left:18px">
+        <li>Turn pet <b>Growl off</b>. Recheck it after you level inside.</li>
+        <li>Pre-place Immolation Trap at the tank <span class="key">Alt+3</span></li>
+        <li>Pre-cast Aimed Shot <span class="key">4</span> as the tank pulls</li>
+        <li>Arcane Shot only while both hawks have 6s+ left</li>
+        <li>Bestial Wrath + Rapid Fire on cooldown <span class="key">7</span><span class="key">8</span></li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="escapes">
+  <h2><span class="n">05</span>Getting out of trouble</h2>
+  <div class="grid g2" id="escapes-grid"></div>
+</section>
+
+<section id="aspects">
+  <h2><span class="n">06</span>Aspects</h2>
+  <div class="card" id="aspects-list"></div>
+</section>
+
+<section id="talents">
+  <h2><span class="n">07</span>Talents · 31 / 20 / 0</h2>
+  <p class="lead">Beast Mastery / Marksmanship / Survival. Every Forever guide agrees for leveling and at 60. Respec at any hunter trainer.</p>
+  <div class="card">
+    <div class="split"><div class="bm"></div><div class="mm"></div></div>
+    <div class="split-l"><span>31 Beast Mastery</span><span>20 Marksmanship</span></div>
+  </div>
+  <div class="tiers" style="margin-top:12px">
+    <div class="tier"><h3>Levels 10–24</h3><div class="chips"><span class="chip">Deadly Aspects</span><span class="chip">Focused Fire</span><span class="chip">Improved Revive Pet</span><span class="chip">Endurance Training 1</span><span class="chip">Pathfinding</span><span class="chip">Unleashed Fury</span></div></div>
+    <div class="tier"><h3>Levels 25–40</h3><div class="chips"><span class="chip">Summon Hawk</span><span class="chip">Bestial Swiftness</span><span class="chip">Unleashed Fury 4/5</span><span class="chip">Frenzy 4/5</span><span class="chip">Intimidation</span><span class="chip">Bestial Discipline</span><span class="chip">Bestial Wrath</span></div></div>
+    <div class="tier mm"><h3>Levels 41–60 · Marksmanship</h3><div class="chips"><span class="chip">Lethal Attacks</span><span class="chip">Careful Aim</span><span class="chip">Rapid Killing</span><span class="chip">Efficiency</span><span class="chip">Trueshot Aura</span><span class="chip">Mortal Shots 4/5</span></div></div>
+  </div>
+  <p class="note">At 60: swap Endurance Training for Improved Revive Pet if your pet dies a lot. From level 40, dual spec lets you keep BM for solo and a second build for dungeons.</p>
+</section>
+
+<section id="deck">
+  <h2><span class="n">08</span>Stream deck (M18)</h2>
+  <p class="lead">Each deck key just presses a keyboard key. Set the bars above and the deck follows.</p>
+  <div class="decks">
+    <div class="card"><p class="deck-t">Combat scene</p><div class="deck" id="deck-combat"></div></div>
+    <div class="card"><p class="deck-t">Pet scene · screen 1 (pet bar)</p><div class="deck" id="deck-pet"></div></div>
+    <div class="card"><p class="deck-t">Pet scene · screen 2 (aspects)</p><div class="deck" id="deck-asp"></div></div>
+    <div class="card"><p class="deck-t">Knobs</p>
+      <p class="note" style="margin:0"><b style="color:var(--gold)">Target</b>: turn to cycle targets, press for Esc.<br><b style="color:var(--gold)">Combat ⇄ Pet</b>: press to switch scene.<br><b style="color:var(--gold)">Games</b>: press to switch game.<br>On the Pet scene the bottom-right key flips between screen 1 and 2.</p></div>
+  </div>
+</section>
+
+<section id="macros">
+  <h2><span class="n">09</span>Macros (optional)</h2>
+  <p class="lead">Only /cast, /use and /pet commands, no scripts. Make them in the Macros window (/macro).</p>
+  <details><summary>Start shooting + send pet</summary><pre>#showtooltip Auto Shot
+/petattack
+/cast !Auto Shot</pre></details>
+  <details><summary>Burst button</summary><pre>#showtooltip Rapid Fire
+/cast Bestial Wrath
+/cast Rapid Fire
+/use 13
+/use 14</pre></details>
+  <details><summary>One pet button (Alt = Revive)</summary><pre>#showtooltip
+/cast [mod:alt] Revive Pet; [nopet] Call Pet; [@pet,dead] Revive Pet; Mend Pet</pre></details>
+  <details><summary>Safe Feign Death</summary><pre>#showtooltip Feign Death
+/stopattack
+/petpassive
+/petfollow
+/cast Feign Death</pre></details>
+  <details><summary>Hawk, Shift for Monkey</summary><pre>#showtooltip
+/cast [mod:shift] Aspect of the Monkey; Aspect of the Hawk</pre></details>
+</section>
+
+<section id="tips">
+  <h2><span class="n">10</span>Pro tips</h2>
+  <div class="tips">
+    <div class="tip">Auto Shot needs you still for about half a second: move between shots, not during them.</div>
+    <div class="tip">You can't shoot inside 8 yards. Wing Clip, step back, keep shooting.</div>
+    <div class="tip">Agility first: your pet copies 100% of your crit. Hunters can't use maces in Forever.</div>
+    <div class="tip">Keep mana for Feign Death or a trap. It can be resisted.</div>
+    <div class="tip">Scared or fleeing mobs pull nearby packs. Watch where they run.</div>
+    <div class="tip">Summon your pet next to a campfire for the Camping buffs. Buy ammo at every vendor.</div>
+    <div class="tip">Pet choice: cat for damage, boar or bear for safety. Train Growl, Great Stamina, Natural Armor, Bite or Claw.</div>
+  </div>
+</section>
+
+<footer>
+  As of Dec 2026 · Sources:
+  <a href="https://warcraft.wiki.gg/wiki/WoW_Forever">wiki</a>·
+  <a href="https://worldofwarcraft.blizzard.com/news/24301515">Blizzard</a>·
+  <a href="https://www.warcrafttavern.com/forever/guides/beast-mastery-hunter/">Warcraft Tavern</a>·
+  <a href="https://www.method.gg/wow-forever/wow-forever-hunter-leveling-guide-and-talents">Method</a>·
+  <a href="https://games.gg/world-of-warcraft/guides/wow-forever-hunter-leveling-guide-1-60-talents-rotation-and-weapons/">games.gg</a>
+  <br>Icons load from Wowhead's image server; anything missing shows a label instead.
+</footer>
+</div>
+
+<script>
+const ICON = n => n ? `https://wow.zamimg.com/images/wow/icons/large/${n}.jpg` : "";
+function icon(name, label, cls="ic"){
+  const ph = `<span class="ph">${label}</span>`;
+  if(!name) return ph;
+  return `<img class="${cls}" src="${ICON(name)}" alt="${label.replace(/"/g,"")}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:this.alt}))">`;
+}
+document.querySelectorAll('[data-name]').forEach(el=>{ el.outerHTML = icon(el.dataset.icon, el.dataset.name); });
+
+const S = { // spell -> icon
+  "Hunter's Mark":"ability_hunter_snipershot","Serpent Sting":"ability_hunter_quickshot","Summon Hawk":"",
+  "Aimed Shot":"inv_spear_07","Arcane Shot":"ability_impalingbolt","Multi-Shot":"ability_upgrademoonglaive",
+  "Bestial Wrath":"ability_druid_ferociousbite","Rapid Fire":"ability_hunter_runningshot","Concussive Shot":"spell_frost_stun",
+  "Feign Death":"ability_rogue_feigndeath","Mend Pet":"ability_hunter_mendpet","Intimidation":"ability_devour",
+  "Raptor Strike":"ability_meleedamage","Wing Clip":"ability_rogue_trip","Disengage":"ability_rogue_feint",
+  "Aspect of the Hawk":"spell_nature_ravenform","Aspect of the Monkey":"ability_hunter_aspectofthemonkey",
+  "Aspect of the Cheetah":"ability_mount_jungletiger","Mongoose Bite":"ability_hunter_swiftstrike",
+  "Aspect of the Pack":"ability_mount_whitetiger","Aspect of the Beast":"ability_mount_pinktiger",
+  "Revive Pet":"ability_hunter_beastsoothe","Call Pet":"ability_hunter_beastcall","Healing Potion":"inv_potion_52",
+  "Freezing Trap":"spell_frost_chainsofice","Frost Trap":"spell_frost_freezingbreath","Immolation Trap":"spell_fire_flameshock",
+  "Explosive Trap":"spell_fire_selfdestruct","Scorpid Sting":"ability_hunter_criticalshot","Viper Sting":"ability_hunter_aimedshot",
+  "Volley":"ability_marksmanship","Feed Pet":"ability_hunter_beasttraining","Dismiss Pet":"spell_nature_spiritwolf",
+  "Elune's Light":"","Shadowmeld":"ability_ambush","Hearthstone":"inv_misc_rune_01",
+  "Attack":"ability_ghoulfrenzy","Follow":"ability_tracking","Move To":"ability_hunter_pet_goto","Growl":"ability_physical_taunt",
+  "Assist":"ability_hunter_pet_assist","Defensive":"ability_defend","Passive":"ability_seal","Tab":"", "Jump":"", "R":""
+};
+const short = s => s.replace("Aspect of the ","").replace(" Shot","").replace(" Sting"," St.").replace("Hunter's Mark","Mark");
+const core=new Set(["Hunter's Mark","Serpent Sting","Summon Hawk","Aimed Shot","Arcane Shot","Multi-Shot"]);
+const cds=new Set(["Bestial Wrath","Rapid Fire","Intimidation","Elune's Light"]);
+const defs=new Set(["Feign Death","Mend Pet","Wing Clip","Disengage","Freezing Trap","Frost Trap","Aspect of the Monkey","Concussive Shot"]);
+function bar(id, keys, spells){
+  document.getElementById(id).innerHTML = spells.map((s,i)=>{
+    const c = core.has(s)?"core":cds.has(s)?"cd":defs.has(s)?"def":"";
+    return `<div class="slot ${c}">${icon(S[s], short(s))}<span class="k">${keys[i]}</span><span class="nm">${s}</span></div>`;
+  }).join("");
+}
+const K=["1","2","3","4","5","6","7","8","9","0","-","="];
+bar("bar-main",K,["Hunter's Mark","Serpent Sting","Summon Hawk","Aimed Shot","Arcane Shot","Multi-Shot","Bestial Wrath","Rapid Fire","Concussive Shot","Feign Death","Mend Pet","Intimidation"]);
+bar("bar-shift",["S1","S2","S3","S4","S5","S6","S7","S8","S9","S0","S-","S`"],["Raptor Strike","Wing Clip","Disengage","Aspect of the Hawk","Aspect of the Monkey","Aspect of the Cheetah","Mongoose Bite","Aspect of the Pack","Aspect of the Beast","Revive Pet","Call Pet","Healing Potion"]);
+bar("bar-alt",["A1","A2","A3","A4","A5","A6","A7","A8","A9","A0","A-","A="],["Freezing Trap","Frost Trap","Immolation Trap","Explosive Trap","Scorpid Sting","Viper Sting","Volley","Feed Pet","Dismiss Pet","Elune's Light","Shadowmeld","Hearthstone"]);
+
+function flow(id, steps){
+  document.getElementById(id).innerHTML = steps.map((s,i)=>
+    `<div class="step ${s.burst?"burst":""}"><span class="num">${i+1}</span>${icon(S[s.spell]??s.icon, short(s.spell))}<div><b>${s.spell}</b>${s.key?`<span class="key">${s.key}</span>`:""}<small>${s.why}</small></div></div>`).join("");
+}
+flow("flow",[
+  {spell:"Hunter's Mark",key:"1",why:"On anything that takes several shots."},
+  {spell:"Attack",key:"Pet",why:"Send the pet. Let it land a few hits."},
+  {spell:"Serpent Sting",key:"2",why:"If the mob lives 10+ seconds."},
+  {spell:"Summon Hawk",key:"3",why:"Twice. Then recast each as late as possible."},
+  {spell:"Aimed Shot",key:"4",why:"On cooldown."},
+  {spell:"Arcane Shot",key:"5",why:"Finisher, or only while both hawks have 6s+ left."},
+  {spell:"Bestial Wrath",key:"7 + 8",why:"Hard fight: Bestial Wrath + Rapid Fire + Elune's Light (Alt+0).",burst:true}
+]);
+flow("flow-aoe",[
+  {spell:"Explosive Trap",key:"Alt+4",why:"Drop it where the pack is."},
+  {spell:"Multi-Shot",key:"6",why:"On cooldown."},
+  {spell:"Serpent Sting",key:"2",why:"Tab through and sting several."},
+  {spell:"Summon Hawk",key:"3",why:"Keep 2 up."},
+  {spell:"Explosive Trap",key:"Alt+4",why:"Again when it's back (30s)."}
+]);
+
+const esc=[
+  ["Freezing Trap","Alt+1","A second mob joins","Trap at your feet holds it. Traps work in combat in Forever."],
+  ["Wing Clip","Shift+2","A mob reaches you","Clip, step back past 8 yards, keep shooting."],
+  ["Frost Trap","Alt+2","Running away","Slows the whole pack. Or Disengage (Shift+3) to drop threat."],
+  ["Feign Death","0","Pull gone wrong","Pet on Passive first (Pet scene), then Feign. Keep mana for it."],
+  ["Mend Pet","-","Pet low","Heal it. If it dies: Revive Pet (Shift+0)."],
+  ["Intimidation","=","Mob on a caster","Pet stuns its target and grabs threat."]
+];
+document.getElementById("escapes-grid").innerHTML = esc.map(([s,k,w,d])=>
+  `<div class="card esc">${icon(S[s],short(s))}<div><b>${w}</b><br>${s} <span class="key">${k}</span><br><span class="note">${d}</span></div></div>`).join("");
+
+const asp=[["Aspect of the Hawk","Shift+4","Any ranged fight. Your default."],["Aspect of the Monkey","Shift+5","Taking melee hits, need dodge."],
+  ["Aspect of the Cheetah","Shift+6","Travel only: a hit dazes you."],["Aspect of the Pack","Shift+8","Group travel. Same daze rule."],
+  ["Aspect of the Beast","Shift+9","Melee fighting or untrackable."]];
+document.getElementById("aspects-list").innerHTML = asp.map(([s,k,d])=>
+  `<div class="asp">${icon(S[s],short(s))}<div><b>${s.replace("Aspect of the ","")}</b><small>${d}</small></div><span class="key">${k}</span></div>`).join("");
+
+function deck(id, cells){
+  document.getElementById(id).innerHTML = cells.map(c=>{
+    if(!c) return `<div class="dk"></div>`;
+    if(c.knob) return `<div class="dk knob">${c.knob}</div>`;
+    if(c.nav) return `<div class="dk nav">${c.nav}</div>`;
+    const ic = S[c.s] ? `<img src="${ICON(S[c.s])}" alt="" onerror="this.remove()">` : `<span>${short(c.s)}</span>`;
+    return `<div class="dk"><span class="dkk">${c.k}</span>${ic}</div>`;
+  }).join("");
+}
+// row-major: 5 keys + knob per row
+deck("deck-combat",[
+  {k:"-",s:"Mend Pet"},{k:"=",s:"Intimidation"},{k:"Tab",s:"Tab"},{k:"Spc",s:"Jump"},{k:"R",s:"R"},{knob:"Target"},
+  {k:"6",s:"Multi-Shot"},{k:"7",s:"Bestial Wrath"},{k:"8",s:"Rapid Fire"},{k:"9",s:"Concussive Shot"},{k:"0",s:"Feign Death"},{knob:"Bars"},
+  {k:"1",s:"Hunter's Mark"},{k:"2",s:"Serpent Sting"},{k:"3",s:"Summon Hawk"},{k:"4",s:"Aimed Shot"},{k:"5",s:"Arcane Shot"},{knob:"Pet"}
+]);
+deck("deck-pet",[
+  null,null,null,null,{k:"C7",s:"Slot 7"},{knob:"Target"},
+  {k:"C8",s:"Assist"},{k:"C9",s:"Defensive"},{k:"C0",s:"Passive"},{k:"C5",s:"Slot 5"},{k:"C6",s:"Slot 6"},{knob:"Combat"},
+  {k:"C1",s:"Attack"},{k:"C2",s:"Follow"},{k:"C3",s:"Move To"},{k:"C4",s:"Growl"},{nav:"Aspects ▸"},{knob:"Games"}
+]);
+deck("deck-asp",[
+  {k:"S4",s:"Aspect of the Hawk"},{k:"S5",s:"Aspect of the Monkey"},{k:"S6",s:"Aspect of the Cheetah"},{k:"S9",s:"Aspect of the Beast"},null,{knob:"Target"},
+  null,null,null,null,null,{knob:"Combat"},
+  {k:"S-",s:"Call Pet"},{k:"S0",s:"Revive Pet"},{k:"-",s:"Mend Pet"},null,{nav:"◂ Pet"},{knob:"Games"}
+]);
+</script>
+</body>
+</html>
