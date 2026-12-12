@@ -163,8 +163,10 @@ footer a{margin:0 4px}
     <div class="bar" id="bar-shift"></div>
     <div class="bar-title"><b>Bar 3 · traps &amp; situational</b><span>Alt + key</span></div>
     <div class="bar" id="bar-alt"></div>
+    <div class="bar-title"><b>Right side bar · tracking &amp; utility</b><span>click, no keys</span></div>
+    <div class="bar" id="bar-side"></div>
     <div class="legend"><span><i style="background:var(--gold)"></i>every pull</span><span><i style="background:var(--red)"></i>big cooldown</span><span><i style="background:var(--blue)"></i>defensive / escape</span></div>
-    <p class="note">Alt+7 to Alt+= need binding once: Options → Keybindings → Action Bars → Bottom Right buttons 7–12. Right side bar (click only): Distracting Shot, Beast Lore, Scare Beast, Eyes of the Beast, Eagle Eye, Beast Training, tracking, Auto Shot, Pet Utilities.</p>
+    <p class="note">Alt+7 to Alt+= need binding once: Options → Keybindings → Action Bars → Bottom Right buttons 7–12. Turn the side bar on in Options → Action Bars → Right Action Bar. Only one tracking works at a time (Find Minerals too). Missing Undead, Elementals, Demons or Giants? A hunter trainer teaches them. Eagle Eye and Beast Training stay in the spellbook; Auto Shot starts by itself.</p>
   </div>
 </section>
 
@@ -256,6 +258,7 @@ footer a{margin:0 4px}
 <section id="tips">
   <h2><span class="n">10</span>Pro tips</h2>
   <div class="tips">
+    <div class="tip">Elune's Light (Alt+0) is free damage. Press it with Bestial Wrath and Rapid Fire on elites, bosses and bad pulls; skip it on trash so it's ready.</div>
     <div class="tip">Auto Shot needs you still for about half a second: move between shots, not during them.</div>
     <div class="tip">You can't shoot inside 8 yards. Wing Clip, step back, keep shooting.</div>
     <div class="tip">Agility first: your pet copies 100% of your crit. Hunters can't use maces in Forever.</div>
@@ -299,7 +302,7 @@ const S = { // spell -> icon
   "Freezing Trap":"spell_frost_chainsofice","Frost Trap":"spell_frost_freezingbreath","Immolation Trap":"spell_fire_flameshock",
   "Explosive Trap":"spell_fire_selfdestruct","Scorpid Sting":"ability_hunter_criticalshot","Viper Sting":"ability_hunter_aimedshot",
   "Volley":"ability_marksmanship","Feed Pet":"ability_hunter_beasttraining","Dismiss Pet":"spell_nature_spiritwolf",
-  "Elune's Light":"","Shadowmeld":"ability_ambush","Hearthstone":"inv_misc_rune_01",
+  "Elune's Light":"","Track Beasts":"ability_tracking","Track Humanoids":"spell_holy_prayerofhealing","Track Hidden":"ability_stealth","Track Undead":"spell_shadow_darksummoning","Track Elementals":"spell_frost_summonwaterelemental","Track Demons":"spell_shadow_summonfelhunter","Track Giants":"ability_racial_avatar","Find Minerals":"spell_nature_earthquake","Scare Beast":"ability_druid_cower","Distracting Shot":"spell_arcane_blink","Beast Lore":"ability_physical_taunt","Eyes of the Beast":"ability_eyeoftheowl","Shadowmeld":"ability_ambush","Hearthstone":"inv_misc_rune_01",
   "Attack":"ability_ghoulfrenzy","Follow":"ability_tracking","Move To":"ability_hunter_pet_goto","Growl":"ability_physical_taunt",
   "Assist":"ability_hunter_pet_assist","Defensive":"ability_defend","Passive":"ability_seal","Tab":"", "Jump":"", "R":""
 };
@@ -317,6 +320,7 @@ const K=["1","2","3","4","5","6","7","8","9","0","-","="];
 bar("bar-main",K,["Hunter's Mark","Serpent Sting","Summon Hawk","Aimed Shot","Arcane Shot","Multi-Shot","Bestial Wrath","Rapid Fire","Concussive Shot","Feign Death","Mend Pet","Intimidation"]);
 bar("bar-shift",["S1","S2","S3","S4","S5","S6","S7","S8","S9","S0","S-","S`"],["Raptor Strike","Wing Clip","Disengage","Aspect of the Hawk","Aspect of the Monkey","Aspect of the Cheetah","Mongoose Bite","Aspect of the Pack","Aspect of the Beast","Revive Pet","Call Pet","Healing Potion"]);
 bar("bar-alt",["A1","A2","A3","A4","A5","A6","A7","A8","A9","A0","A-","A="],["Freezing Trap","Frost Trap","Immolation Trap","Explosive Trap","Scorpid Sting","Viper Sting","Volley","Feed Pet","Dismiss Pet","Elune's Light","Shadowmeld","Hearthstone"]);
+bar("bar-side",["R1","R2","R3","R4","R5","R6","R7","R8","R9","R10","R11","R12"],["Track Beasts","Track Humanoids","Track Hidden","Track Undead","Track Elementals","Track Demons","Track Giants","Find Minerals","Scare Beast","Distracting Shot","Beast Lore","Eyes of the Beast"]);
 
 function flow(id, steps){
   document.getElementById(id).innerHTML = steps.map((s,i)=>
